@@ -66,10 +66,10 @@ const KPIDashboard: React.FC<{
           >
             <div
               style={{
-                fontSize: '14px',
-                color: 'rgba(255, 255, 255, 0.5)',
+                fontSize: '16px',
+                color: 'rgba(255, 255, 255, 0.6)',
                 textTransform: 'uppercase',
-                letterSpacing: '1.5px',
+                letterSpacing: '2px',
                 fontFamily: 'Inter, sans-serif',
               }}
             >
@@ -77,12 +77,13 @@ const KPIDashboard: React.FC<{
             </div>
             <div
               style={{
-                fontSize: '24px',
+                fontSize: '36px',
                 color: 'white',
-                fontWeight: '800',
+                fontWeight: '900',
                 fontFamily: 'Inter, sans-serif',
                 display: 'flex',
                 alignItems: 'baseline',
+                textShadow: `0 0 20px ${accent}44`,
               }}
             >
               {kpi.component === 'AnimatedCounter' ? (
@@ -183,9 +184,9 @@ const StandardScene: React.FC<{
       {/* Static Overlays & UI (Not affected by CameraMovement) */}
       <AdaptiveParticles density="medium" color={accent} />
       
-      {/* Overlays */}
-      {visual_effects.includes('Vignette') && <Vignette intensity={0.6} />}
-      {visual_effects.includes('Scanline') && <Scanline opacity={0.15} color={accent} />}
+      {/* Overlays - reduced intensity and conditional application */}
+      {visual_effects.includes('Vignette') && <Vignette intensity={0.4} />}
+      {visual_effects.includes('Scanline') && <Scanline opacity={0.08} color={accent} speed={0.02} />}
 
       {/* HUD Elements */}
       <HUDLayer elements={hud_elements} accent={accent} />

@@ -15,7 +15,7 @@ import { CameraMovement } from '../atomic/Transitions';
 
 export const KeyStatsScene: React.FC<{
   title: string;
-  stats: Array<{ label: string; value: number; suffix?: string; trend?: number[] }>;
+  stats: Array<{ label: string; value: number; prefix?: string; suffix?: string; trend?: number[] }>;
   bgPath: string;
   accent: string;
   cameraType?: any;
@@ -94,15 +94,16 @@ export const KeyStatsScene: React.FC<{
                 transform: `translateY(${interpolate(spring({ frame: frame - 40 - i * 10, fps, config: { damping: 15 } }), [0, 1], [50, 0])}px)`,
               }}
             >
-              <div style={{ fontSize: '20px', color: 'rgba(255, 255, 255, 0.5)', textTransform: 'uppercase', marginBottom: '10px' }}>
+              <div style={{ fontSize: '24px', color: 'rgba(255, 255, 255, 0.6)', textTransform: 'uppercase', marginBottom: '15px', letterSpacing: '2px' }}>
                 {stat.label}
               </div>
-              <div style={{ display: 'flex', alignItems: 'baseline', gap: '10px' }}>
+              <div style={{ display: 'flex', alignItems: 'baseline', gap: '15px' }}>
                 <AnimatedCounter
                   value={stat.value}
                   suffix={stat.suffix}
+                  prefix={stat.prefix}
                   delay={60 + i * 10}
-                  style={{ fontSize: '50px', fontWeight: '800', color: 'white' }}
+                  style={{ fontSize: '72px', fontWeight: '900', color: 'white', textShadow: `0 0 30px ${accent}44` }}
                 />
               </div>
               
