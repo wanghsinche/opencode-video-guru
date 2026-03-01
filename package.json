@@ -1,0 +1,39 @@
+{
+  "name": "pluse-fin-video",
+  "version": "1.0.0",
+  "main": "index.js",
+  "scripts": {
+    "workflow:baba": "node ./scripts/baba-workflow.js",
+    "workflow:master": "node ./scripts/master-workflow.js",
+    "preview": "remotion preview src/index.tsx",
+    "render": "remotion render src/index.tsx Main out.mp4",
+    "render:baba": "remotion render src/index.tsx Main baba_report.mp4",
+    "render:amzn": "remotion render src/index.tsx Main amzn_quant.mp4",
+    "build": "remotion build src/index.tsx Main out.mp4"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "description": "",
+  "type": "module",
+  "devDependencies": {
+    "@remotion/bundler": "^4.0.431",
+    "@remotion/cli": "^4.0.431",
+    "@remotion/player": "^4.0.431",
+    "@remotion/renderer": "^4.0.431",
+    "@types/react": "^19.2.14",
+    "@types/react-dom": "^19.2.3",
+    "axios": "^1.13.6",
+    "commander": "^14.0.3",
+    "nanoid": "^5.1.6",
+    "react": "^19.2.4",
+    "react-dom": "^19.2.4",
+    "remotion": "^4.0.431",
+    "typescript": "^5.9.3",
+    "zod": "^4.3.6"
+  },
+  "dependencies": {
+    "excalidraw-brute-export-cli": "^0.4.0",
+    "splash-cli": "^4.0.0-alpha.9"
+  }
+}

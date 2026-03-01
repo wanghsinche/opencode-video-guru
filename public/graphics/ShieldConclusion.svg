@@ -1,0 +1,35 @@
+<svg width="1000" height="1000" viewBox="0 0 1000 1000" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <filter id="glow-conclusion" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="10" result="blur" />
+      <feComposite in="SourceGraphic" in2="blur" operator="over" />
+    </filter>
+  </defs>
+
+  <!-- Conclusion Shield -->
+  <g id="shield-group" filter="url(#glow-conclusion)">
+    <path id="shield-base" d="M500,200 L750,250 L750,550 Q750,750 500,850 Q250,750 250,550 L250,250 Z" fill="#FFD700" fill-opacity="0.2" stroke="#FFD700" stroke-width="5" />
+    
+    <!-- Shield Engraving -->
+    <text x="500" y="550" font-family="Arial, sans-serif" font-size="120" font-weight="bold" fill="#00FF7F" text-anchor="middle" letter-spacing="10">BUY</text>
+    
+    <!-- Shield Ornamentation -->
+    <path d="M400,225 L600,225 M450,250 L550,250" stroke="#FFD700" stroke-width="2" />
+  </g>
+
+  <!-- Growth Trajectory Line -->
+  <g id="growth-trajectory">
+    <path id="growth-curve" d="M100,800 Q300,780 500,600 T900,200" stroke="#00BFFF" stroke-width="6" fill="none" stroke-linecap="round" stroke-dasharray="10 10" />
+    <path id="arrowhead" d="M880,210 L900,200 L890,220" stroke="#00BFFF" stroke-width="6" fill="none" stroke-linecap="round" />
+    
+    <!-- Target Point -->
+    <circle cx="900" cy="200" r="10" fill="#FFD700" filter="url(#glow-conclusion)" />
+    <text x="880" y="160" font-family="Arial, sans-serif" font-size="36" font-weight="bold" fill="#FFD700" text-anchor="end">Target: $151.12</text>
+  </g>
+
+  <!-- Secondary Indicators -->
+  <g id="secondary-data" font-family="Arial, sans-serif" font-size="24" fill="#FFFFFF" text-anchor="middle">
+    <text x="250" y="900">Institutional Support: STRONG</text>
+    <text x="750" y="900">Risk Profile: MANAGED</text>
+  </g>
+</svg>

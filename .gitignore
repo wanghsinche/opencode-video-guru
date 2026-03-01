@@ -1,0 +1,20 @@
+node_modules
+out
+assets/images/*.png
+assets/images/*.jpg
+assets/raw/*.excalidraw
+.DS_Store
+*.mp4
+node_modules/**
+venv
+# Static Assets
+public/bg/
+public/backgrounds/
+public/assets/
+public/drawings/
+*.jpg
+*.png
+*.jpeg
+*.mp4
+# Keep public/graphics/ because they are the SVG source code for the video
+!public/graphics/*.svg
