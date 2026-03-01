@@ -1,105 +1,94 @@
 {
-  "project": "Alibaba ($BABA) Investment Report",
-  "ticker": "BABA",
-  "status": "in_progress",
-  "materials": "materials/baba_video.md",
-  "storyboard": {
-    "title": "Alibaba ($BABA): Strategic Growth & AI Transformation",
-    "scenes": [
-      {
-        "id": "scene_1_intro",
-        "title": "Investment Thesis: The High-Growth Pivot",
-        "visual_metaphor": "Digital terminal initializing, scanning the global ecosystem.",
-        "graphics_spec": "HUD: TargetingReticle locking on BABA logo. AnimatedCounter for price target.",
-        "kpis": [
-          {"label": "Ticker", "value": "$BABA"},
-          {"label": "Recommendation", "value": "BUY"},
-          {"label": "Price Target", "value": 151.12, "prefix": "$", "component": "AnimatedCounter"},
-          {"label": "Potential Upside", "value": 28.5, "suffix": "%", "component": "AnimatedCounter"}
-        ],
-        "hud_elements": ["TargetingReticle", "StatusPill"],
-        "visual_effects": ["Vignette", "Scanline"],
-        "bg_mood": "Deep Space Blue, High Data Density",
-        "voiceover": "Alibaba stands at a strategic crossroads. With a robust financial foundation and a pivot to AI, we initiate a BUY recommendation with a $151.12 price target."
-      },
-      {
-        "id": "scene_2_market",
-        "title": "Dominant Market Position",
-        "template": "KeyStatsScene",
-        "visual_metaphor": "A high-tech dashboard displaying market dominance.",
-        "graphics_spec": "KeyStatsScene: ProgressRing for market shares. CornerBracket framing the data.",
-        "stats": [
-          {"label": "E-commerce Share", "value": 50, "suffix": "%", "component": "ProgressRing"},
-          {"label": "Cloud Share", "value": 34, "suffix": "%", "component": "ProgressRing"},
-          {"label": "Active Users", "value": 900, "suffix": "M+", "component": "AnimatedCounter"}
-        ],
-        "hud_elements": ["CornerBracket", "StatusPill"],
-        "visual_effects": ["Scanline"],
-        "bg_mood": "Network Topology, Connectivity",
-        "voiceover": "Dominating the Chinese landscape, Alibaba's ecosystem commands fifty percent of e-commerce and a leading thirty-four percent of the cloud market, creating an impenetrable competitive moat."
-      },
-      {
-        "id": "scene_3_growth",
-        "title": "Financial Growth Trajectory",
-        "template": "KeyStatsScene",
-        "visual_metaphor": "Rising data streams and trend lines in a digital ledger.",
-        "graphics_spec": "KeyStatsScene: Sparkline showing revenue growth from $853B to $996B. GlitchEffect on transitions.",
-        "stats": [
-          {"label": "Revenue (FY24)", "value": 996, "prefix": "$", "suffix": "B", "trend": [853, 868, 925, 996], "component": "Sparkline"},
-          {"label": "Cloud Growth", "value": 13, "suffix": "%", "component": "AnimatedCounter"},
-          {"label": "Free Cash Flow", "value": 25, "prefix": "$", "suffix": "B", "component": "AnimatedCounter"}
-        ],
-        "hud_elements": ["StatusPill"],
-        "visual_effects": ["Scanline", "GlitchEffect"],
-        "bg_mood": "Silicon Pulse, Neon Tech",
-        "voiceover": "The numbers tell a story of resilience and scale. Revenue has climbed to nearly one trillion dollars, supported by steady cloud growth and massive free cash flow."
-      },
-      {
-        "id": "scene_4_valuation",
-        "title": "Deep Value Dislocation",
-        "visual_metaphor": "A precision balance scale in a digital void.",
-        "graphics_spec": "SVG: Dynamic balance scale with StatusPill indicators.",
-        "kpis": [
-          {"label": "Forward P/E", "value": 11.92, "component": "AnimatedCounter"},
-          {"label": "Cash / Mkt Cap", "value": 40, "suffix": "%", "component": "ProgressRing"}
-        ],
-        "hud_elements": ["CornerBracket", "StatusPill"],
-        "visual_effects": ["Vignette", "Scanline"],
-        "bg_mood": "Golden Ratio, Precision Finance",
-        "voiceover": "Trading at a forward P/E of just 11.92, Alibaba is significantly undervalued. With cash representing forty percent of its market cap, the margin of safety is exceptional."
-      },
-      {
-        "id": "scene_5_conclusion",
-        "title": "Strategic Verdict: BUY",
-        "visual_metaphor": "A shield of institutional strength with a rising projection.",
-        "graphics_spec": "HUD: TargetingReticle pulse on 'BUY'. StatusPill for conviction level.",
-        "kpis": [
-          {"label": "Recommendation", "value": "BUY"},
-          {"label": "Target Price", "value": 151.12, "prefix": "$", "component": "AnimatedCounter"}
-        ],
-        "hud_elements": ["StatusPill"],
-        "visual_effects": ["Vignette"],
-        "bg_mood": "Solid Resolve, Dark Metallic",
-        "voiceover": "Despite geopolitical headwinds, Alibaba's fundamental strength and AI transformation make it a premier choice for value-oriented investors. The verdict: BUY."
+  "project_id": "baba-video-analysis",
+  "data_points": {
+    "target_price": "$151.12",
+    "ecommerce_market_share": "50%",
+    "cloud_market_share": "34%",
+    "revenue_growth_2022_2025": "$853.1B to $996.3B",
+    "cloud_growth": "~13%"
+  },
+  "storyboard": [
+    {
+      "scene": 1,
+      "title": "Investment Strategy: BABA",
+      "subtitle": "Strong Buy Recommendation",
+      "data": "Target: $151.12",
+      "visual_metaphor": "Digital blueprint of a skyscraper rising with a glowing green target line.",
+      "bg_query": "futuristic financial terminal background",
+      "bg_path": "/bg/scene1.jpg",
+      "illustration_query": "glowing green arrow up vector",
+      "illustration_path": "/assets/scene1.png",
+      "cinematic": {
+        "camera": "Slow Zoom In",
+        "transition": "Fade In",
+        "overlays": ["Vignette", "Scanline"]
       }
-    ]
-  },
-  "assets": {
-    "images": {
-      "scene_1_intro": "public/bg/intro.jpg",
-      "scene_2_market": "public/bg/market.jpg",
-      "scene_3_growth": "public/bg/growth.jpg",
-      "scene_4_valuation": "public/bg/valuation.jpg",
-      "scene_5_conclusion": "public/bg/conclusion.jpg"
     },
-    "svgs": {
-      "scene_1_intro": "public/graphics/NodeNetwork.svg",
-      "scene_2_market": "public/graphics/HexGrid.svg",
-      "scene_3_growth": "public/graphics/AICloud.svg",
-      "scene_4_valuation": "public/graphics/ValuationScale.svg",
-      "scene_5_conclusion": "public/graphics/ShieldConclusion.svg"
+    {
+      "scene": 2,
+      "title": "Market Dominance",
+      "subtitle": "Core Commerce Leadership",
+      "data": "50% E-commerce Market Share | 900M+ Users",
+      "visual_metaphor": "Glowing network nodes connecting across a map with a circular 50% progress bar.",
+      "bg_query": "abstract global network connection background",
+      "bg_path": "/bg/scene2.jpg",
+      "illustration_query": "e-commerce shopping cart digital vector",
+      "illustration_path": "/assets/scene2.png",
+      "cinematic": {
+        "camera": "Pan Right",
+        "transition": "Slide Left",
+        "overlays": ["Scanline"]
+      }
+    },
+    {
+      "scene": 3,
+      "title": "The AI & Cloud Engine",
+      "subtitle": "High-Growth Sectors",
+      "data": "34% Cloud Share | Triple-digit AI Growth",
+      "visual_metaphor": "Crystalline cloud structure with neural paths pulsing with electric light.",
+      "bg_query": "cyberpunk data center server room",
+      "bg_path": "/bg/scene3.jpg",
+      "illustration_query": "blue glowing neural network vector",
+      "illustration_path": "/assets/scene3.png",
+      "cinematic": {
+        "camera": "Tilt Up",
+        "transition": "Dissolve",
+        "overlays": ["Glow", "Scanline"]
+      }
+    },
+    {
+      "scene": 4,
+      "title": "Financial Resilience",
+      "subtitle": "Scaling Top & Bottom Lines",
+      "data": "Revenue: $853B to $996B | Net Income Doubled",
+      "visual_metaphor": "3D bar chart with translucent bars and data streams flowing into them.",
+      "bg_query": "abstract blue technology grid",
+      "bg_path": "/bg/scene4.jpg",
+      "illustration_query": "3d financial growth chart vector",
+      "illustration_path": "/assets/scene4.png",
+      "cinematic": {
+        "camera": "Dolly Out",
+        "transition": "Cross Zoom",
+        "overlays": ["Scanline"]
+      }
+    },
+    {
+      "scene": 5,
+      "title": "Valuation & Conclusion",
+      "subtitle": "A Compelling Entry Point",
+      "data": "Forward P/E: 11.92 | 28.5% Upside Potential",
+      "visual_metaphor": "Digital BUY seal with a holographic ticker showing the $151.12 target.",
+      "bg_query": "modern high tech office glass reflection",
+      "bg_path": "/bg/scene5.jpg",
+      "illustration_query": "holographic investment badge vector",
+      "illustration_path": "/assets/scene5.png",
+      "cinematic": {
+        "camera": "Rotate around Center",
+        "transition": "Fade Out",
+        "overlays": ["Vignette"]
+      }
     }
-  },
+  ],
   "visual_effects": {
     "theme": "finance-elite",
     "colors": {
@@ -107,6 +96,29 @@
       "secondary": "#00BFFF",
       "accent": "#00FF7F",
       "background": "#0A0E17"
+    }
+  },
+  "assets": {
+    "images": {
+      "scene1_bg": "/bg/scene1.jpg",
+      "scene2_bg": "/bg/scene2.jpg",
+      "scene3_bg": "/bg/scene3.jpg",
+      "scene4_bg": "/bg/scene4.jpg",
+      "scene5_bg": "/bg/scene5.jpg"
+    },
+    "illustrations": {
+      "scene1_illust": "/assets/scene1.png",
+      "scene2_illust": "/assets/scene2.png",
+      "scene3_illust": "/assets/scene3.png",
+      "scene4_illust": "/assets/scene4.png",
+      "scene5_illust": "/assets/scene5.png"
+    },
+    "svgs": {
+      "scene1": "/graphics/scene1_blueprint.svg",
+      "scene2": "/graphics/scene2_network.svg",
+      "scene3": "/graphics/scene3_cloud.svg",
+      "scene4": "/graphics/scene4_barchart.svg",
+      "scene5": "/graphics/scene5_buyseal.svg"
     }
   }
 }

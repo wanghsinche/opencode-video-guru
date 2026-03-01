@@ -8,7 +8,7 @@ import {
 } from 'remotion';
 
 export const CameraMovement: React.FC<{ 
-  type: 'static' | 'slow_zoom' | 'pan_right' | 'dolly_zoom' | 'rotate_clockwise' | 'slow_zoom_in'; 
+  type: 'static' | 'slow_zoom' | 'pan_right' | 'dolly_zoom' | 'rotate_clockwise' | 'slow_zoom_in' | 'tilt_up' | 'dolly_out' | 'rotate_center'; 
   children: React.ReactNode 
 }> = ({ type, children }) => {
   const frame = useCurrentFrame();
@@ -30,6 +30,17 @@ export const CameraMovement: React.FC<{
     const x = interpolate(frame, [0, 200], [-30, 30]);
     const scale = 1.1;
     transform = `scale(${scale}) translateX(${x}px)`;
+  } else if (type === 'tilt_up') {
+    const y = interpolate(frame, [0, 200], [20, -20]);
+    const scale = 1.1;
+    transform = `scale(${scale}) translateY(${y}px)`;
+  } else if (type === 'dolly_out') {
+    const scale = interpolate(frame, [0, 200], [1.2, 1]);
+    transform = `scale(${scale})`;
+  } else if (type === 'rotate_center') {
+    const rotation = interpolate(frame, [0, 200], [-2, 2]);
+    const scale = 1.15;
+    transform = `scale(${scale}) rotate(${rotation}deg)`;
   } else if (type === 'dolly_zoom') {
     const scale = interpolate(frame, [0, 200], [1, 1.3]);
     const perspective = interpolate(frame, [0, 200], [1000, 500]);

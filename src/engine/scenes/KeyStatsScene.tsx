@@ -15,11 +15,14 @@ import { CameraMovement } from '../atomic/Transitions';
 
 export const KeyStatsScene: React.FC<{
   title: string;
+  subtitle?: string;
   stats: Array<{ label: string; value: number; prefix?: string; suffix?: string; trend?: number[] }>;
   bgPath: string;
+  illustrationPath?: string;
   accent: string;
   cameraType?: any;
-}> = ({ title, stats, bgPath, accent, cameraType = 'static' }) => {
+  visualEffects?: string[];
+}> = ({ title, subtitle, stats, bgPath, illustrationPath, accent, cameraType = 'static', visualEffects = [] }) => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
 
@@ -28,6 +31,9 @@ export const KeyStatsScene: React.FC<{
     fps,
     config: { damping: 15, stiffness: 100 },
   });
+
+  // Animation for illustration
+  const illustOpacity = interpolate(frame, [30, 60], [0, 0.3]);
 
   return (
     <AbsoluteFill style={{ backgroundColor: '#0A0E17', color: 'white' }}>
@@ -43,16 +49,46 @@ export const KeyStatsScene: React.FC<{
               filter: 'brightness(0.3) blur(2px)',
             }}
           />
-          <Vignette intensity={0.6} />
-          <Scanline opacity={0.1} color={accent} />
         </AbsoluteFill>
       </CameraMovement>
 
-      <AbsoluteFill style={{ padding: '80px' }}>
+      {/* Pixabay Illustration - Subtle Background Element */}
+      {illustrationPath && (
+        <AbsoluteFill style={{ opacity: illustOpacity, pointerEvents: 'none' }}>
+           <Img 
+             src={staticFile(illustrationPath)} 
+             style={{
+               position: 'absolute',
+               top: '10%',
+               right: '-5%',
+               width: '40%',
+               filter: `drop-shadow(0 0 30px ${accent}22) contrast(1.1) brightness(0.8)`,
+               transform: `translateY(${Math.sin(frame * 0.03) * 20}px) scale(${1.1 + Math.cos(frame * 0.02) * 0.03})`,
+             }}
+           />
+        </AbsoluteFill>
+      )}
+
+      <AbsoluteFill style={{ padding: '100px 100px 80px 100px' }}>
         {/* Title and Corner Brackets */}
-        <div style={{ position: 'relative', display: 'inline-block', marginBottom: '60px' }}>
+        <div style={{ position: 'relative', display: 'inline-block', marginBottom: '40px' }}>
           <div style={{ position: 'absolute', top: -20, left: -20 }}> <CornerBracket size={30} color={accent} delay={20} /> </div>
           <div style={{ position: 'absolute', top: -20, right: -20, transform: 'rotate(90deg)' }}> <CornerBracket size={30} color={accent} delay={20} /> </div>
+          
+          {subtitle && (
+            <div style={{ 
+              fontSize: '20px', 
+              color: accent, 
+              fontWeight: 'bold', 
+              letterSpacing: '3px', 
+              textTransform: 'uppercase',
+              marginBottom: '10px',
+              opacity: spr
+            }}>
+              {subtitle}
+            </div>
+          )}
+          
           <h1 style={{
             fontSize: '70px',
             margin: 0,
@@ -118,7 +154,7 @@ export const KeyStatsScene: React.FC<{
         </div>
 
         {/* Status Pills */}
-        <div style={{ position: 'absolute', bottom: '80px', left: '80px', display: 'flex', gap: '20px' }}>
+        <div style={{ position: 'absolute', bottom: '100px', left: '100px', display: 'flex', gap: '20px' }}>
           <StatusPill text="Live Market Data" color={accent} delay={120} />
           <StatusPill text="Alibaba ($BABA)" color="#00FF7F" delay={140} />
         </div>

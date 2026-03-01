@@ -29,9 +29,9 @@ const KPIDashboard: React.FC<{
     <div
       style={{
         position: 'absolute',
-        top: '80px',
-        left: '100px',
-        right: '100px',
+        top: '100px',
+        left: '160px',
+        right: '160px',
         display: 'flex',
         flexDirection: 'row',
         justifyContent: 'flex-start',
@@ -118,17 +118,17 @@ const HUDLayer: React.FC<{
       {elements.includes('TargetingReticle') && <TargetingReticle color={accent} />}
       {elements.includes('CornerBracket') && (
         <>
-          <CornerBracket size={40} color={accent} style={{ position: 'absolute', top: 80, left: 80 }} />
-          <CornerBracket size={40} color={accent} style={{ position: 'absolute', top: 80, right: 80, transform: 'rotate(90deg)' }} />
-          <CornerBracket size={40} color={accent} style={{ position: 'absolute', bottom: 80, left: 80, transform: 'rotate(-90deg)' }} />
-          <CornerBracket size={40} color={accent} style={{ position: 'absolute', bottom: 80, right: 80, transform: 'rotate(180deg)' }} />
+          <CornerBracket size={40} color={accent} style={{ position: 'absolute', top: 100, left: 100 }} />
+          <CornerBracket size={40} color={accent} style={{ position: 'absolute', top: 100, right: 100, transform: 'rotate(90deg)' }} />
+          <CornerBracket size={40} color={accent} style={{ position: 'absolute', bottom: 100, left: 100, transform: 'rotate(-90deg)' }} />
+          <CornerBracket size={40} color={accent} style={{ position: 'absolute', bottom: 100, right: 100, transform: 'rotate(180deg)' }} />
         </>
       )}
       {elements.includes('StatusPill') && (
         <StatusPill
           text="LIVE TRADING"
           color={accent}
-          style={{ position: 'absolute', bottom: 80, left: 140 }}
+          style={{ position: 'absolute', bottom: 100, left: 160 }}
         />
       )}
     </>
@@ -143,7 +143,7 @@ const StandardScene: React.FC<{
 }> = ({ scene, index, accent, cameraType }) => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
-  const { title, bg_path, graphics_path, kpis, hud_elements = [], visual_effects = [] } = scene;
+  const { title, subtitle, bg_path, illustration_path, graphics_path, kpis, hud_elements = [] } = scene;
   
   // Animation for the main graphic
   const floatSpr = spring({
@@ -155,6 +155,9 @@ const StandardScene: React.FC<{
   const graphicOpacity = interpolate(frame, [0, 20], [0, 1]);
   const graphicScale = interpolate(floatSpr, [0, 1], [0.8, 1]);
   const floatingY = Math.sin(frame * 0.05) * 20;
+
+  // Animation for illustration
+  const illustOpacity = interpolate(frame, [20, 40], [0, 0.4]);
 
   return (
     <AbsoluteFill>
@@ -181,13 +184,26 @@ const StandardScene: React.FC<{
         </AbsoluteFill>
       </CameraMovement>
 
+      {/* Pixabay Illustration - Subtle Background Element */}
+      {illustration_path && (
+        <AbsoluteFill style={{ opacity: illustOpacity, pointerEvents: 'none' }}>
+           <Img 
+             src={staticFile(illustration_path)} 
+             style={{
+               position: 'absolute',
+               bottom: '-10%',
+               right: '-5%',
+               width: '50%',
+               filter: `drop-shadow(0 0 30px ${accent}22) contrast(1.1)`,
+               transform: `scale(${1 + Math.sin(frame * 0.02) * 0.05})`,
+             }}
+           />
+        </AbsoluteFill>
+      )}
+
       {/* Static Overlays & UI (Not affected by CameraMovement) */}
       <AdaptiveParticles density="medium" color={accent} />
       
-      {/* Overlays - reduced intensity and conditional application */}
-      {visual_effects.includes('Vignette') && <Vignette intensity={0.4} />}
-      {visual_effects.includes('Scanline') && <Scanline opacity={0.08} color={accent} speed={0.02} />}
-
       {/* HUD Elements */}
       <HUDLayer elements={hud_elements} accent={accent} />
       
@@ -213,6 +229,19 @@ const StandardScene: React.FC<{
             zIndex: 10,
           }}
         >
+          {subtitle && (
+            <div style={{
+              fontSize: '24px',
+              color: accent,
+              fontWeight: 'bold',
+              textTransform: 'uppercase',
+              letterSpacing: '4px',
+              marginBottom: '10px',
+              opacity: interpolate(frame, [10, 30], [0, 1]),
+            }}>
+              {subtitle}
+            </div>
+          )}
           <div style={{ marginBottom: '20px' }}>
             {index % 3 === 0 ? (
               <SideInText 
@@ -293,18 +322,34 @@ const SceneContent: React.FC<{
   const frame = useCurrentFrame();
   const duration = scene.duration_frames;
   const visual_effects = scene.visual_effects || [];
-  const cameraType = index % 2 === 0 ? "slow_zoom" : "pan_right";
+  
+  // Map storyboard camera names to CameraMovement types
+  const cameraMap: Record<string, any> = {
+    "Slow Zoom In": "slow_zoom_in",
+    "Pan Right": "pan_right",
+    "Tilt Up": "tilt_up",
+    "Dolly Out": "dolly_out",
+    "Rotate around Center": "rotate_center"
+  };
+  const cameraType = cameraMap[scene.camera] || (index % 2 === 0 ? "slow_zoom" : "pan_right");
 
   return (
     <TransitionEffect type={index % 2 === 0 ? "slide_left" : "glitch_dissolve"} frame={frame} duration={duration}>
       <GlitchEffect active={visual_effects.includes('GlitchEffect')}>
+        {/* Overlays only if requested */}
+        {visual_effects.includes('Vignette') && <Vignette intensity={0.4} />}
+        {visual_effects.includes('Scanline') && <Scanline opacity={0.08} color={accent} speed={0.02} />}
+        
         {scene.template === 'KeyStatsScene' ? (
           <KeyStatsScene
             title={scene.title}
+            subtitle={scene.subtitle}
             stats={scene.stats}
             bgPath={scene.bg_path}
+            illustrationPath={scene.illustration_path}
             accent={accent}
             cameraType={cameraType}
+            visualEffects={visual_effects}
           />
         ) : (
           <StandardScene scene={scene} index={index} accent={accent} cameraType={cameraType} />
