@@ -16,12 +16,15 @@
       "visual_metaphor": "Digital blueprint of a skyscraper rising with a glowing green target line.",
       "bg_query": "futuristic financial terminal background",
       "bg_path": "/bg/scene1.jpg",
-      "illustration_query": "glowing green arrow up vector",
+      "illustration_query": "minimalist target bullseye vector isolated",
       "illustration_path": "/assets/scene1.png",
       "cinematic": {
         "camera": "Slow Zoom In",
         "transition": "Fade In",
-        "overlays": ["Vignette", "Scanline"]
+        "overlays": [
+          "Vignette",
+          "Scanline"
+        ]
       }
     },
     {
@@ -32,12 +35,14 @@
       "visual_metaphor": "Glowing network nodes connecting across a map with a circular 50% progress bar.",
       "bg_query": "abstract global network connection background",
       "bg_path": "/bg/scene2.jpg",
-      "illustration_query": "e-commerce shopping cart digital vector",
-      "illustration_path": "/assets/scene2.png",
+      "illustration_query": "abstract global connectivity node vector white background",
+      "illustration_path": "/assets/scene2.jpg",
       "cinematic": {
         "camera": "Pan Right",
         "transition": "Slide Left",
-        "overlays": ["Scanline"]
+        "overlays": [
+          "Scanline"
+        ]
       }
     },
     {
@@ -48,12 +53,15 @@
       "visual_metaphor": "Crystalline cloud structure with neural paths pulsing with electric light.",
       "bg_query": "cyberpunk data center server room",
       "bg_path": "/bg/scene3.jpg",
-      "illustration_query": "blue glowing neural network vector",
+      "illustration_query": "clean neural network brain vector isolated",
       "illustration_path": "/assets/scene3.png",
       "cinematic": {
         "camera": "Tilt Up",
         "transition": "Dissolve",
-        "overlays": ["Glow", "Scanline"]
+        "overlays": [
+          "Glow",
+          "Scanline"
+        ]
       }
     },
     {
@@ -64,12 +72,14 @@
       "visual_metaphor": "3D bar chart with translucent bars and data streams flowing into them.",
       "bg_query": "abstract blue technology grid",
       "bg_path": "/bg/scene4.jpg",
-      "illustration_query": "3d financial growth chart vector",
+      "illustration_query": "sleek 3d bar chart infographic vector",
       "illustration_path": "/assets/scene4.png",
       "cinematic": {
         "camera": "Dolly Out",
         "transition": "Cross Zoom",
-        "overlays": ["Scanline"]
+        "overlays": [
+          "Scanline"
+        ]
       }
     },
     {
@@ -80,12 +90,14 @@
       "visual_metaphor": "Digital BUY seal with a holographic ticker showing the $151.12 target.",
       "bg_query": "modern high tech office glass reflection",
       "bg_path": "/bg/scene5.jpg",
-      "illustration_query": "holographic investment badge vector",
+      "illustration_query": "premium golden checkmark seal vector isolated",
       "illustration_path": "/assets/scene5.png",
       "cinematic": {
         "camera": "Rotate around Center",
         "transition": "Fade Out",
-        "overlays": ["Vignette"]
+        "overlays": [
+          "Vignette"
+        ]
       }
     }
   ],
@@ -108,7 +120,7 @@
     },
     "illustrations": {
       "scene1_illust": "/assets/scene1.png",
-      "scene2_illust": "/assets/scene2.png",
+      "scene2_illust": "/assets/scene2.jpg",
       "scene3_illust": "/assets/scene3.png",
       "scene4_illust": "/assets/scene4.png",
       "scene5_illust": "/assets/scene5.png"

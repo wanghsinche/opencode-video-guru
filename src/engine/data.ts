@@ -31,7 +31,7 @@ export const videoData = {
       "title": "Market Dominance",
       "subtitle": "Core Commerce Leadership",
       "bg_path": "bg/scene2.jpg",
-      "illustration_path": "assets/scene2.png",
+      "illustration_path": "assets/scene2.jpg",
       "graphics_path": "graphics/scene2_network.svg",
       "stats": [
         {"label": "E-commerce Share", "value": 50, "suffix": "%", "component": "ProgressRing"},
