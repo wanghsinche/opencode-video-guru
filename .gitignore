@@ -18,3 +18,7 @@ public/drawings/
 *.mp4
 # Keep public/graphics/ because they are the SVG source code for the video
 !public/graphics/*.svg
+
+# Security
+scripts/env_loader.sh
+.env

@@ -17,7 +17,7 @@
 
 ### 视觉侦察 (Collector)
 - **路径**：`.opencode/agents/collector.md`
-- **职责**：氛围场捕获。基于 `bg_query` 检索并下载 Unsplash 高清背景，更新 `assets.images` 映射。
+- **职责**：多源资产捕获。基于 `bg_query` 在 Unsplash 检索高清背景，基于 `illustration_query` 在 Pixabay 检索插画与矢量资产，并下载至本地，同步更新 `.opencode/video-state.json` 的资产映射。
 
 ### 矢量架构 (Designer)
 - **路径**：`.opencode/agents/designer.md`

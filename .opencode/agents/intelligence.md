@@ -8,7 +8,7 @@ Extract core data and design a detailed, scene-by-scene cinematic plan for a 60-
 ## 🛠️ Tasks
 1.  **KPI Extraction**: Identify growth rates, price targets, market shares, and key risks.
 2.  **Storyboard Generation**: Write to `.opencode/video-state.json` under the `storyboard` key.
-    - Each scene must have: `title`, `description`, `bg_query` (for Unsplash), and `graphics_description` (for the Designer).
+    - Each scene must have: `title`, `description`, `bg_query` (for Unsplash), `illustration_query` (for Pixabay), and `graphics_description` (for the Designer).
 3.  **Cinematic Direction (Scene Effects)**: For each scene, you MUST specify a `visual_effects` object:
     - `camera`: (e.g., "slow zoom in", "pan left to right", "dolly zoom").
     - `transition`: (e.g., "glitch dissolve", "geometric wipe", "cross-fade").
@@ -25,7 +25,8 @@ Extract core data and design a detailed, scene-by-scene cinematic plan for a 60-
   "duration_frames": 150,
   "title": "Scene Title",
   "description": "Voiceover/Text detail",
-  "bg_query": "unsplash search term",
+  "bg_query": "background theme for Unsplash",
+  "illustration_query": "illustration/vector theme for Pixabay",
   "visual_effects": {
     "camera": "slow_zoom",
     "transition": "fade",
