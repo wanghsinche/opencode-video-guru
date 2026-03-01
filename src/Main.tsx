@@ -184,18 +184,19 @@ const StandardScene: React.FC<{
         </AbsoluteFill>
       </CameraMovement>
 
-      {/* Pixabay Illustration - Subtle Background Element */}
+      {/* Pixabay Illustration - Minimal Background Accent */}
       {illustration_path && (
         <AbsoluteFill style={{ opacity: illustOpacity, pointerEvents: 'none' }}>
            <Img 
              src={staticFile(illustration_path)} 
              style={{
                position: 'absolute',
-               bottom: '-10%',
-               right: '-5%',
-               width: '50%',
-               filter: `drop-shadow(0 0 30px ${accent}22) contrast(1.1)`,
-               transform: `scale(${1 + Math.sin(frame * 0.02) * 0.05})`,
+               bottom: '5%',
+               right: '5%',
+               width: '25%',
+               filter: `blur(2px) drop-shadow(0 0 20px ${accent}11) contrast(0.9) brightness(0.7)`,
+               transform: `scale(${1 + Math.sin(frame * 0.015) * 0.03})`,
+               mixBlendMode: 'screen',
              }}
            />
         </AbsoluteFill>

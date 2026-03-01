@@ -52,18 +52,19 @@ export const KeyStatsScene: React.FC<{
         </AbsoluteFill>
       </CameraMovement>
 
-      {/* Pixabay Illustration - Subtle Background Element */}
+      {/* Pixabay Illustration - Minimal Background Accent */}
       {illustrationPath && (
         <AbsoluteFill style={{ opacity: illustOpacity, pointerEvents: 'none' }}>
            <Img 
              src={staticFile(illustrationPath)} 
              style={{
                position: 'absolute',
-               top: '10%',
-               right: '-5%',
-               width: '40%',
-               filter: `drop-shadow(0 0 30px ${accent}22) contrast(1.1) brightness(0.8)`,
-               transform: `translateY(${Math.sin(frame * 0.03) * 20}px) scale(${1.1 + Math.cos(frame * 0.02) * 0.03})`,
+               bottom: '10%',
+               right: '5%',
+               width: '20%',
+               filter: `blur(1.5px) drop-shadow(0 0 20px ${accent}11) brightness(0.6) contrast(0.8)`,
+               transform: `translateY(${Math.sin(frame * 0.02) * 15}px) scale(${1 + Math.cos(frame * 0.01) * 0.02})`,
+               mixBlendMode: 'screen',
              }}
            />
         </AbsoluteFill>
